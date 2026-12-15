@@ -1,28 +1,43 @@
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useLanguage } from '../../i18n/LanguageContext'
 
-// Cinematic intro (codemz-style): the name blurs in letter by letter,
-// a signature line draws underneath, then the whole curtain lifts away.
-// Respects prefers-reduced-motion (skipped entirely).
-const NAME = 'NASSER GAMAL'
-const CURTAIN_MS = 2350
+const seenKey = 'portfolio-intro-seen'
+const ease = [0.21, 0.65, 0.36, 1]
+
+function shouldShowIntro() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+  if (window.location.hash && window.location.hash !== '#top') return false
+
+  try {
+    return sessionStorage.getItem(seenKey) !== '1'
+  } catch {
+    return true
+  }
+}
 
 export default function Intro() {
   const reduce = useReducedMotion()
-  const [show, setShow] = useState(true)
+  const { t } = useLanguage()
+  const [show, setShow] = useState(shouldShowIntro)
 
   useEffect(() => {
-    if (reduce) return
-    document.body.style.overflow = 'hidden'
-    const t = setTimeout(() => {
-      setShow(false)
-      document.body.style.overflow = ''
-    }, CURTAIN_MS)
-    return () => {
-      clearTimeout(t)
-      document.body.style.overflow = ''
+    if (!show || reduce) return
+
+    try {
+      sessionStorage.setItem(seenKey, '1')
+    } catch {
+      // Animation still works when browser storage is unavailable.
     }
-  }, [reduce])
+
+    const timer = window.setTimeout(() => setShow(false), 680)
+    const dismiss = () => setShow(false)
+    window.addEventListener('focusin', dismiss, { once: true })
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('focusin', dismiss)
+    }
+  }, [show, reduce])
 
   if (reduce) return null
 
@@ -31,46 +46,38 @@ export default function Intro() {
       {show && (
         <motion.div
           key="intro"
-          exit={{ y: '-100%' }}
-          transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-base"
+          initial={false}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.32, ease }}
+          className="pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black"
           aria-hidden="true"
         >
-          {/* name — letters blur in one by one */}
-          <div className="flex overflow-hidden px-4">
-            {NAME.split('').map((ch, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: 46, filter: 'blur(26px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{
-                  delay: 0.15 + i * 0.055,
-                  duration: 0.6,
-                  ease: [0.21, 0.65, 0.36, 1],
-                }}
-                className="font-display text-[clamp(1.4rem,6.5vw,5.5rem)] font-extrabold uppercase leading-none tracking-tight text-ink"
-              >
-                {ch === ' ' ? ' ' : ch}
-              </motion.span>
-            ))}
+          <div className="overflow-hidden px-4 py-1">
+            <motion.div
+              dir="ltr"
+              initial={{ opacity: 0, y: '70%' }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.48, ease }}
+              className="whitespace-nowrap font-display text-[clamp(1.4rem,6.5vw,5.5rem)] font-extrabold leading-none tracking-tight text-[#f2f2ec]"
+            >
+              NASSER GAMAL
+            </motion.div>
           </div>
 
-          {/* signature acid line */}
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ delay: 0.9, duration: 0.7, ease: [0.21, 0.65, 0.36, 1] }}
-            className="mt-6 h-[3px] w-40 origin-left bg-acid md:w-56"
+            transition={{ delay: 0.14, duration: 0.36, ease }}
+            className="mt-5 h-0.5 w-40 origin-center bg-[#a3e635] md:w-56"
           />
 
-          {/* caption */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.25, duration: 0.5 }}
-            className="mt-5 px-4 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-mute sm:text-[11px] sm:tracking-[0.4em]"
+            transition={{ delay: 0.3, duration: 0.28, ease }}
+            className="mt-4 px-4 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-[#a7a7af] sm:text-[11px] sm:tracking-[0.36em]"
           >
-            AI Builder <span className="text-acid">×</span> Growth Marketer
+            {t('AI Engineer')} <span className="text-[#a3e635]">×</span> {t('Product Builder')}
           </motion.p>
         </motion.div>
       )}

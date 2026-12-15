@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
+    <script>
+      if (location.pathname === '/cv/') {
+        history.replaceState(history.state, '', '/cv' + location.search + location.hash)
+      }
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nasser Gamal — AI Developer × Growth Marketer</title>
@@ -17,16 +22,18 @@
     <meta property="og:url" content="https://nassergamal.com/" />
     <meta property="og:image" content="https://nassergamal.com/nasser.jpg" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
+    <meta property="og:site_name" content="Nasser Gamal" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Nasser Gamal — AI Developer × Growth Marketer" />
     <meta name="twitter:description" content="AI & Web Development student. 3+ years growing brands, celebrities and influencers. Code that converts." />
-    <meta name="twitter:image" content="./nasser.jpg" />
+    <meta name="twitter:image" content="https://nassergamal.com/nasser.jpg" />
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Grotesk:wght@300..700&family=Syne:wght@400..800&display=swap"
       rel="stylesheet"
     />
 
@@ -74,6 +81,13 @@
     <!-- apply saved theme before first paint (no flash) -->
     <script>
       try {
+        const requestedRoute = new URLSearchParams(location.search).get('route')
+        if (requestedRoute && (requestedRoute.startsWith('/projects/') || /^\/(?:media|credentials|cv)\/?(?:[?#]|$)/.test(requestedRoute))) {
+          history.replaceState(null, '', requestedRoute)
+        }
+        const language = localStorage.getItem('language') === 'ar' ? 'ar' : 'en'
+        document.documentElement.lang = language
+        document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
         if (localStorage.getItem('theme') === 'light') {
           document.documentElement.classList.add('light')
         }

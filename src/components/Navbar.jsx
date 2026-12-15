@@ -1,83 +1,123 @@
-import { useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import ThemeToggle from './ui/ThemeToggle'
 import { nav, site } from '../data/content'
+import { useLanguage } from '../i18n/LanguageContext'
+
+const sectionRoutes = { work: '/projects/mwasalaty-express', certifications: '/credentials' }
 
 // Floating pill nav — appears docked top-center, highlights active section.
 export default function Navbar() {
   const [active, setActive] = useState('')
   const [open, setOpen] = useState(false)
   const reduce = useReducedMotion()
+  const { language, toggleLanguage, t } = useLanguage()
+  const header = useRef(null)
+  const menuButton = useRef(null)
 
   useEffect(() => {
-    const sections = nav
-      .map((n) => document.getElementById(n.id))
+    if (!open) return
+    const closeOnEscape = (event) => {
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      menuButton.current?.focus()
+    }
+    const closeOutside = (event) => {
+      if (!header.current?.contains(event.target)) setOpen(false)
+    }
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const closeOnDesktop = (event) => {
+      if (event.matches) setOpen(false)
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    document.addEventListener('pointerdown', closeOutside)
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape)
+      document.removeEventListener('pointerdown', closeOutside)
+      desktop.removeEventListener('change', closeOnDesktop)
+    }
+  }, [open])
+
+  useEffect(() => {
+    const sections = ['top', ...nav.map(({ id }) => id)]
+      .map((id) => document.getElementById(id))
       .filter(Boolean)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id)
-        })
-      },
-      { rootMargin: '-40% 0px -55% 0px' }
-    )
-    sections.forEach((s) => observer.observe(s))
+    const observer = new IntersectionObserver((entries) => {
+      const visibleSection = entries.find((entry) => entry.isIntersecting)
+      if (visibleSection) {
+        const { id } = visibleSection.target
+        setActive(id === 'top' ? '' : id)
+      } else {
+        setActive('')
+      }
+    }, { rootMargin: '-40% 0px -59% 0px' })
+    sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
   }, [])
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
+      ref={header}
+      initial={reduce ? false : { y: -12, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, delay: reduce ? 0.1 : 2.2, ease: 'easeOut' }}
+      transition={{ duration: reduce ? 0 : 0.45, ease: 'easeOut' }}
       className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
     >
       <nav
-        aria-label="Main navigation"
-        className="flex w-full max-w-4xl items-center justify-between gap-3 rounded-full border border-line bg-base/80 py-2 pl-5 pr-2 backdrop-blur-md"
+        aria-label={t('Main navigation')}
+        className="site-nav flex w-full max-w-5xl items-center justify-between gap-3 rounded-full border border-line py-2 ps-3 pe-2 sm:ps-4"
       >
         {/* logo */}
         <a
           href="#top"
-          className="shrink-0 font-mono text-sm font-bold tracking-tight text-ink"
-          aria-label="Back to top"
+          className="flex shrink-0 items-center gap-1 rounded-full px-1 font-mono text-sm font-bold tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid"
+          aria-label={t('Back to top')}
         >
-          <span className="text-acid">ng</span>.dev
+          <span className="grid size-8 place-items-center rounded-full border border-acid/25 bg-acid/10 text-acid">ng</span><span dir="ltr">.dev</span>
         </a>
 
         {/* desktop links */}
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1">
           {nav.map((item) => (
             <li key={item.id}>
               <a
-                href={`#${item.id}`}
-                className={`block whitespace-nowrap rounded-full px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors xl:px-3 xl:tracking-widest ${
-                  active === item.id
-                    ? 'bg-acid text-base'
-                    : 'text-mute hover:text-ink'
-                }`}
+                href={sectionRoutes[item.id] ?? `#${item.id}`}
+                aria-current={active === item.id ? "location" : undefined}
+                className="site-nav-link relative block whitespace-nowrap rounded-full px-2.5 py-2 font-mono text-[11px] uppercase tracking-wide text-mute motion-safe:transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid xl:px-3"
               >
-                {item.label}
+                {t(item.label)}
               </a>
             </li>
           ))}
         </ul>
 
-        {/* theme + CTA + mobile toggle */}
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <a
-            href={`mailto:${site.email}`}
-            className="hidden shrink-0 whitespace-nowrap rounded-full bg-ink px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-base transition-colors hover:bg-acid md:block"
-          >
-            Hire me
-          </a>
+        {/* theme + language + CTA + mobile toggle */}
+        <div className="flex shrink-0 items-center gap-1.5">
+          <ThemeToggle className="nav-control" />
           <button
             type="button"
-            onClick={() => setOpen(!open)}
+            onClick={toggleLanguage}
+            aria-label={t(language === 'en' ? 'Switch to Arabic' : 'Switch to English')}
+            className="nav-control h-9 min-w-9 shrink-0 cursor-pointer rounded-full border border-line px-2.5 font-mono text-[11px] font-bold"
+          >
+            {language === 'en' ? 'AR' : 'EN'}
+          </button>
+          <a
+            href={`mailto:${site.email}`}
+            className="nav-hire group hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 font-mono text-[11px] font-bold uppercase tracking-wider lg:inline-flex"
+          >
+            {t('Hire me')}
+            <span aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5">↗</span>
+          </a>
+          <button
+            ref={menuButton}
+            type="button"
+            onClick={() => setOpen((current) => !current)}
             aria-expanded={open}
-            aria-label="Toggle menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink md:hidden"
+            aria-controls={open ? 'mobile-site-navigation' : undefined}
+            aria-label={t('Toggle menu')}
+            className="nav-control flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line lg:hidden"
           >
             <span className="font-mono text-xs">{open ? '✕' : '☰'}</span>
           </button>
@@ -85,26 +125,38 @@ export default function Navbar() {
       </nav>
 
       {/* mobile dropdown */}
+      <AnimatePresence>
       {open && (
-        <motion.ul
-          initial={{ opacity: 0, y: -8 }}
+        <motion.nav
+          id="mobile-site-navigation"
+          aria-label={t('Main navigation')}
+          initial={reduce ? false : { opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute top-16 w-[calc(100%-2rem)] max-w-3xl rounded-2xl border border-line bg-base/95 p-3 backdrop-blur-md md:hidden"
+          exit={reduce ? undefined : { opacity: 0, y: -6 }}
+          transition={{ duration: reduce ? 0 : 0.2 }}
+          className="site-nav absolute top-16 max-h-[calc(100dvh-6rem)] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-line p-3 lg:hidden"
         >
+          <ul className="grid gap-1">
           {nav.map((item) => (
             <li key={item.id}>
               <a
-                href={`#${item.id}`}
+                href={sectionRoutes[item.id] ?? `#${item.id}`}
+                aria-current={active === item.id ? "location" : undefined}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-xl px-4 py-3 font-mono text-sm uppercase tracking-widest text-mute hover:bg-panel hover:text-ink"
+                className="site-nav-link flex items-center justify-between rounded-xl px-4 py-3 font-mono text-sm uppercase tracking-wide text-mute hover:text-ink focus-visible:outline-2 focus-visible:outline-acid"
               >
-                {item.label}
-                <span className="text-[10px] text-acid">{item.num}</span>
+                {t(item.label)}
+                <span aria-hidden="true" className="text-[10px] text-acid">{item.num}</span>
               </a>
             </li>
           ))}
-        </motion.ul>
+          </ul>
+          <a href={`mailto:${site.email}`} onClick={() => setOpen(false)} className="nav-hire mt-2 flex min-h-10 items-center justify-center gap-2 rounded-xl px-4 py-2 font-mono text-xs font-bold uppercase tracking-wide">
+            {t('Hire me')} <span aria-hidden="true">↗</span>
+          </a>
+        </motion.nav>
       )}
+      </AnimatePresence>
     </motion.header>
   )
 }

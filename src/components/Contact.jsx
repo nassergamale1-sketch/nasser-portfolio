@@ -1,115 +1,138 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Reveal from './ui/Reveal'
 import SectionHeader from './ui/SectionHeader'
 import { site } from '../data/content'
+import { useLanguage } from '../i18n/LanguageContext'
+import './Contact.css'
 
-// Contact form with NO backend: submit opens the user's mail app
-// with the message pre-filled (mailto). Simple and static-host friendly.
+const inquiryTypes = ['Collaboration', 'Internship', 'Job Opportunity', 'Project Inquiry', 'Other']
+const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid'
+const inputClass = `w-full rounded-xl border border-line bg-panel px-4 py-3 text-ink placeholder:text-mute/70 transition-colors focus:border-acid ${focusRing}`
+
+const contactChannels = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  { label: 'WhatsApp', value: site.phone, href: `https://wa.me/${site.phoneHref.replace('+', '')}`, external: true },
+]
+
+const socials = [
+  { label: 'GitHub', href: site.github },
+  { label: 'LinkedIn', href: site.linkedin },
+  { label: 'Instagram', href: site.instagram },
+]
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const { t } = useLanguage()
+  const [status, setStatus] = useState('')
+  const lastDraft = useRef(0)
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    const subject = encodeURIComponent(`Portfolio contact — ${form.name || 'New message'}`)
-    const body = encodeURIComponent(
-      `Hi Nasser,\n\n${form.message}\n\n— ${form.name}${form.email ? ` (${form.email})` : ''}`
-    )
+  function handleSubmit(event) {
+    event.preventDefault()
+
+    const data = new FormData(event.currentTarget)
+    const name = data.get('name').trim()
+    const email = data.get('email').trim()
+    const message = data.get('message').trim()
+    const inquiry = data.get('inquiry')
+    if (!name || !message || !email) {
+      setStatus('Enter your name, email, and a message.')
+      return
+    }
+
+    const now = Date.now()
+    if (now - lastDraft.current < 1500) return
+    lastDraft.current = now
+
+    const topic = inquiryTypes.includes(inquiry) ? t(inquiry) : t('New message')
+    const subject = encodeURIComponent(`${t('Portfolio contact')} — ${topic}`)
+    const body = encodeURIComponent(`${t('Hi Nasser,')}\r\n\r\n${message}\r\n\r\n— ${name} (${email})`)
+
+    setStatus('Finish sending the draft in your email app.')
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`
   }
 
-  const inputCls =
-    'w-full rounded-xl border border-line bg-panel px-4 py-3.5 text-ink placeholder:text-mute/60 outline-none transition-colors focus:border-acid'
-
   return (
-    <section id="contact" className="relative mx-auto max-w-7xl overflow-hidden px-5 py-24 md:px-10 md:py-36">
-      {/* ghost heading */}
-      <div
-        aria-hidden="true"
-        className="text-stroke-faint pointer-events-none absolute -bottom-6 left-0 select-none font-display text-[22vw] font-extrabold leading-none"
-      >
-        TALK
-      </div>
-
-      <SectionHeader num="08" kicker="Final CTA" title="Let’s build" accent="something" />
-
-      <div className="relative grid gap-14 md:grid-cols-2">
-        {/* direct channels */}
-        <Reveal>
-          <p className="max-w-md text-lg leading-relaxed text-mute">
-            Need someone who can <span className="text-ink">ship the product</span> and{' '}
-            <span className="text-ink">grow the audience</span>? That’s the whole point of me.
-            Reach out — I answer fast.
-          </p>
-
-          <ul className="mt-10 space-y-4">
-            {[
-              { label: 'Email', value: site.email, href: `mailto:${site.email}` },
-              { label: 'WhatsApp / Phone', value: site.phone, href: `https://wa.me/${site.phoneHref.replace('+', '')}`, external: true },
-              { label: 'GitHub', value: site.githubHandle, href: site.github, external: true },
-              { label: 'LinkedIn', value: site.linkedinHandle, href: site.linkedin, external: true },
-              { label: 'Instagram', value: site.instagramHandle, href: site.instagram, external: true },
-            ].map((c) => (
-              <li key={c.label}>
-                <a
-                  href={c.href}
-                  {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group flex items-center justify-between rounded-xl border border-line bg-panel px-5 py-4 transition-colors hover:border-acid/60"
-                >
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-mute">
-                      {c.label}
-                    </p>
-                    <p className="mt-1 font-semibold text-ink">{c.value}</p>
-                  </div>
-                  <span className="font-mono text-acid transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-
-        {/* form */}
-        <Reveal delay={0.15}>
-          <form onSubmit={handleSubmit} className="space-y-4" aria-label="Contact form">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <input
-                type="text"
-                required
-                placeholder="Your name"
-                aria-label="Your name"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className={inputCls}
-              />
-              <input
-                type="email"
-                placeholder="Your email"
-                aria-label="Your email"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className={inputCls}
-              />
-            </div>
-            <textarea
-              required
-              rows={6}
-              placeholder="Tell me about the project…"
-              aria-label="Your message"
-              value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className={`${inputCls} resize-none`}
-            />
-            <button
-              type="submit"
-              className="w-full rounded-xl bg-acid px-7 py-4 font-mono text-sm font-bold uppercase tracking-widest text-base transition-transform hover:-translate-y-0.5"
-            >
-              Send message →
-            </button>
-            <p className="text-center font-mono text-[11px] text-mute">
-              Opens your email app — no data stored anywhere.
+    <section id="contact" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-10 pt-14 sm:px-8 lg:px-10 lg:pb-14 lg:pt-20">
+      <div className="contact-panel grid items-start gap-8 rounded-3xl border border-line p-5 sm:p-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-10 lg:p-10">
+        <div className="min-w-0">
+          <div className="[&>div]:mb-5 [&_h2]:text-[clamp(1.25rem,4.4vw,3.1rem)] [&_h2]:leading-[1.02] [&_h2_span]:block lg:[&_h2]:text-[clamp(1.8rem,3.1vw,2.8rem)]">
+            <SectionHeader num="08" kicker="Contact" title="Let’s build" accent="something." />
+          </div>
+          <Reveal>
+            <p className="max-w-[50ch] text-base leading-relaxed text-mute">
+              {t("Have an AI idea, a challenging engineering problem, or a product worth building? Let's turn it into something real. I'm open to collaborations, internships, and meaningful opportunities.")}
             </p>
+
+            <ul className="mt-5 grid gap-2.5">
+              {contactChannels.map(({ label, value, href, external }) => (
+                <li key={label}>
+                  <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className={`contact-channel group flex items-center gap-3 rounded-xl border border-line bg-panel px-3 py-3.5 sm:px-4 ${focusRing}`}>
+                    <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-acid/20 bg-acid/10 text-acid" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+                        {external ? <path d="M20 11.5a8 8 0 0 1-8 8H4l1.5-4A8 8 0 1 1 20 11.5ZM8 10h8m-8 4h5" /> : <path d="M3 6h18v12H3zM3 7l9 6 9-6" />}
+                      </svg>
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-mono text-[11px] uppercase tracking-widest text-mute">{t(label)}</p>
+                      <p className="mt-1 break-words font-semibold text-ink"><bdi dir="ltr">{value}</bdi></p>
+                    </div>
+                    <span aria-hidden="true" className="shrink-0 text-acid motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5">{external ? '↗' : '→'}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-2" aria-label={t('Social profiles')}>
+              {socials.map(({ label, href }) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noopener noreferrer"
+                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-panel px-3 text-sm font-medium text-mute transition-colors hover:border-acid/55 hover:text-acid ${focusRing}`}>
+                    {t(label)} <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.12} className="min-w-0">
+          <form onSubmit={handleSubmit} className="contact-form space-y-4 rounded-2xl border border-line p-4 sm:p-6"
+            aria-labelledby="contact-form-heading" aria-describedby="contact-privacy">
+            <h3 id="contact-form-heading" className="border-b border-line pb-3 font-display text-lg font-bold text-ink">{t('Contact form')}</h3>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="block text-sm font-medium text-ink">
+                {t('Your name')}
+                <input name="name" type="text" autoComplete="name" dir="auto" required maxLength={100}
+                  placeholder={t('e.g. Alex Morgan')} className={`mt-1.5 ${inputClass}`} />
+              </label>
+              <label className="block text-sm font-medium text-ink">
+                {t('Your email')}
+                <input name="email" type="email" autoComplete="email" dir="ltr" required maxLength={254}
+                  placeholder="you@example.com" className={`mt-1.5 ${inputClass}`} />
+              </label>
+            </div>
+
+            <label className="block text-sm font-medium text-ink">
+              {t('Inquiry type (optional)')}
+              <select name="inquiry" defaultValue="" className={`mt-1.5 ${inputClass}`}>
+                <option value="">{t('Select an inquiry type')}</option>
+                {inquiryTypes.map((type) => <option key={type} value={type}>{t(type)}</option>)}
+              </select>
+            </label>
+
+            <label className="block text-sm font-medium text-ink">
+              {t('Your message')}
+              <textarea name="message" dir="auto" required maxLength={1000} rows={4}
+                placeholder={t('Tell me what you have in mind…')} className={`mt-1.5 resize-y ${inputClass}`} />
+            </label>
+
+            <button type="submit" className={`w-full cursor-pointer rounded-xl bg-acid px-5 py-3.5 font-mono text-sm font-bold uppercase tracking-widest text-base motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 ${focusRing}`}>
+              {t('Send message →')}
+            </button>
+            <p id="contact-privacy" className="text-xs leading-relaxed text-mute">
+              {t('This site opens a draft in your email app. You review and send it there.')}
+            </p>
+            <p role="status" className={status ? 'text-sm text-ink' : 'sr-only'}>{status && t(status)}</p>
           </form>
         </Reveal>
       </div>

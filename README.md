@@ -4,7 +4,7 @@ Personal portfolio of **Nasser Gamal Mohamed Idris** — AI & Machine Learning s
 founder of Mwasalaty (3rd place @ TechFront Hackathon, patent filed) and digital
 marketing specialist.
 
-**Live:** https://nassergamale1-sketch.github.io/nasser-portfolio/
+**Live:** https://nassergamal.com/
 
 ---
 
@@ -15,7 +15,9 @@ marketing specialist.
 | Framework | React 19 + Vite 7 |
 | Styling | Tailwind CSS v4 (CSS-first config, dark/light themes) |
 | Animation | Framer Motion 12 (scroll reveals, parallax, typing, counters, marquees) |
-| Fonts | Syne · Space Grotesk · JetBrains Mono (Google Fonts) |
+| Animation (scroll) | GSAP + ScrollTrigger (About section) |
+| Fonts | Syne · Space Grotesk · JetBrains Mono · IBM Plex Sans Arabic (Google Fonts) |
+| i18n | English / Arabic (RTL) via `src/i18n/LanguageContext.jsx` |
 | Hosting | GitHub Pages (`gh-pages` branch, static build) |
 
 ## Run Locally
@@ -45,11 +47,18 @@ The site is 100% static — it also deploys as-is on **Netlify** or **Vercel**
 
 ## Editing Content
 
-All copy, links, projects, certifications, skills and stats live in **one file**:
+Content lives in `src/data/`:
 
-```
-src/data/content.js
-```
+| File | Holds |
+|---|---|
+| `content.js` | Hero, about, services, skills, experience, press copy |
+| `projects.js` | Projects + case-study sections |
+| `credentials.js` | Certificates |
+| `media.js` | Media / press page items |
+| `../i18n/LanguageContext.jsx` | Arabic translations (key = English string) |
+
+New pages must also be added to `public/sitemap.xml` (see `standalonePaths` in `src/data/routes.js`).
+Use WebP (≤1600px wide) for images in `public/` to keep the site fast.
 
 Images go in `public/`:
 
@@ -64,7 +73,9 @@ Images go in `public/`:
 
 Missing images never break the layout — components hide them automatically.
 
-## Custom Domain (later)
+## Custom Domain
+
+The domain `nassergamal.com` is set via `public/CNAME`. Original setup steps:
 
 1. Buy a domain (e.g. `nassergamal.com`).
 2. Add a `CNAME` file containing the domain to the `gh-pages` branch.

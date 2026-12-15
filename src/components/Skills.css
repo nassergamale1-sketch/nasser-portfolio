@@ -1,0 +1,84 @@
+.skills-section {
+  scroll-margin-block-start: var(--skills-nav-offset, 4.5rem);
+}
+
+.skills-card {
+  --skills-ease: cubic-bezier(.22, 1, .36, 1);
+  border-color: color-mix(in srgb, var(--color-line) 88%, var(--color-ink));
+  background: radial-gradient(ellipse at 8% 0%, var(--color-panel2), var(--color-panel) 73%);
+  transition: transform .36s var(--skills-ease), border-color .3s ease, box-shadow .36s var(--skills-ease);
+}
+
+.skills-card::before,
+.skills-card::after {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  content: "";
+}
+
+.skills-card::before {
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--color-acid) 8%, transparent), transparent 68%);
+  transition: opacity .36s var(--skills-ease);
+}
+
+.skills-card::after {
+  inset-block-start: 0;
+  inset-inline: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-acid), transparent);
+  transform: scaleX(.45);
+  transition: transform .36s var(--skills-ease), opacity .3s ease;
+}
+
+.skills-card-icon,
+.skills-card-tag {
+  border-color: color-mix(in srgb, var(--color-line) 84%, var(--color-ink));
+  background: color-mix(in srgb, var(--color-base) 62%, transparent);
+}
+
+.skills-card-icon {
+  transition: background-color .3s ease, border-color .3s ease;
+}
+
+.skills-card-index::before {
+  width: 1rem;
+  height: 1px;
+  background: var(--color-line);
+  content: "";
+}
+
+.skills-card-tag {
+  color: color-mix(in srgb, var(--color-mute) 75%, var(--color-ink));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skills-card:hover {
+    border-color: color-mix(in srgb, var(--color-acid) 31%, var(--color-line));
+    box-shadow: 0 12px 28px -22px color-mix(in srgb, var(--color-acid) 32%, transparent);
+    transform: translateY(-4px);
+  }
+
+  .skills-card:hover::before { opacity: 1; }
+
+  .skills-card:hover::after {
+    opacity: .63;
+    transform: scaleX(1);
+  }
+
+  .skills-card:hover .skills-card-icon {
+    border-color: color-mix(in srgb, var(--color-acid) 30%, var(--color-line));
+    background-color: color-mix(in srgb, var(--color-acid) 9%, var(--color-panel));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-card,
+  .skills-card::before,
+  .skills-card::after,
+  .skills-card-icon { transition: none; }
+
+  .skills-card:hover { transform: none; }
+}

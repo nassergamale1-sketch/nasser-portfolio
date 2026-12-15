@@ -8,8 +8,8 @@
 export const site = {
   name: 'Nasser Gamal',
   fullName: 'Nasser Gamal Mohamed Idris',
-  role: 'AI & Machine Learning Student | Digital Marketing Specialist',
-  tagline: 'I build with code. I grow with data.',
+  role: 'AI Builder × Growth Marketer',
+  tagline: 'I turn ideas into products, systems, and measurable growth.',
   email: 'nassergamal.e1@gmail.com',
   phone: '+20 109 329 2350',
   phoneHref: '+201093292350',
@@ -25,7 +25,7 @@ export const site = {
 
 export const nav = [
   { id: 'about', label: 'About', num: '01' },
-  { id: 'services', label: 'Services', num: '02' },
+  { id: 'services', label: 'Expertise', num: '02' },
   { id: 'skills', label: 'Skills', num: '03' },
   { id: 'experience', label: 'Experience', num: '04' },
   { id: 'press', label: 'Press', num: '05' },
@@ -36,10 +36,10 @@ export const nav = [
 
 // Animated stat counters — shown in a band under About.
 export const stats = [
-  { value: 3, suffix: 'rd', label: 'Place — TechFront Hackathon' },
+  { value: 3, suffix: 'rd', label: 'TechFront Hackathon finalist' },
   { value: 1, suffix: '', label: 'Patent application filed' },
   { value: 16, suffix: '', label: 'Certifications & programs' },
-  { value: 3, suffix: '+', label: 'Years growing brands' },
+  { value: 3, suffix: '+', label: 'Years of growth marketing' },
 ]
 
 // Services — what clients can hire him for.
@@ -48,39 +48,38 @@ export const services = [
   {
     num: '01',
     icon: 'ai',
-    title: 'AI Development',
-    desc: 'Real AI products — award-winning and patent-backed, not just demos.',
+    title: 'AI & Machine Learning',
+    desc: 'Building intelligent systems that turn data and complex challenges into practical solutions.',
     points: [
-      'Computer vision & ML models',
-      'AI tools & smart automations',
-      'From idea to working product',
+      'Machine Learning & Computer Vision',
+      'AI-powered Applications',
+      'Intelligent Automation',
     ],
     tags: ['Python', 'Machine Learning', 'Computer Vision'],
-    featured: true,
   },
   {
     num: '02',
     icon: 'web',
-    title: 'Web Development',
-    desc: 'Fast, modern websites that look sharp and load quick.',
+    title: 'Software Engineering',
+    desc: 'Designing and developing reliable software, from backend systems and APIs to complete web applications.',
     points: [
-      'Landing pages & full websites',
-      'Responsive & SEO-ready',
-      'Deployed & easy to update',
+      'Full-Stack Development',
+      'Backend Systems & REST APIs',
+      'Databases & System Architecture',
     ],
-    tags: ['Front-End', 'React', 'Deployment'],
+    tags: ['Python', 'React', 'Node.js', 'PostgreSQL'],
   },
   {
     num: '03',
     icon: 'growth',
-    title: 'Growth & Social Media',
-    desc: 'Growth built on data — not guesses.',
+    title: 'Product & Growth Engineering',
+    desc: 'Combining engineering, product thinking, and growth experience to build useful technology that connects with real users.',
     points: [
-      'Meta & TikTok ad campaigns',
-      'Content strategy & SEO',
-      'Clear performance reports',
+      'Product Development',
+      'Workflow Automation',
+      'Growth & Digital Strategy',
     ],
-    tags: ['Meta Ads', 'TikTok Ads', 'SEO'],
+    tags: ['Product Thinking', 'Automation', 'Growth'],
   },
 ]
 
@@ -98,130 +97,110 @@ export const marquee = [
 ]
 
 export const about = {
-  lead: 'Most developers can’t sell. Most marketers can’t build. I do both.',
-  // Award-ceremony photo shown under the pull quote.
-  photo: {
-    src: './nasser-ceremony.jpg',
-    alt: 'Nasser Gamal in a black suit receiving a certificate on stage at a tech event, sponsor logos behind him',
-    caption: 'On stage — certificate ceremony',
-  },
+  intro: "Hi, I'm Nasser. I build things with purpose.",
   paragraphs: [
-    'AI & Machine Learning student at Arab Open University (BSc 2026), trained at AUC. My biggest build: Mwasalaty (مواصلاتي) — an AI transportation platform that took 3rd place at the TechFront Hackathon and is now patent-pending.',
-    'The other side: 3+ years growing social accounts for celebrities and brands. Code plus growth — a mix recognized by the Ministry of Youth & Sports and Misr El Kheir Foundation.',
+    "I'm an AI student and software developer driven by a simple idea: technology should solve real problems, not just look impressive.",
+    "I work at the intersection of **artificial intelligence, software engineering, and product thinking** — building intelligent systems, developing applications, and turning complex ideas into experiences people can actually use.",
+    "Before diving deeper into engineering, I spent over **three years in digital marketing and growth**. That experience taught me to think beyond the code: understand the people, recognize the problem, and build something that delivers real value.",
+    "Today, I bring both worlds together. I approach challenges with an engineer's curiosity, a builder's mindset, and a marketer's understanding of people.",
+    "I'm currently studying Artificial Intelligence at **Arab Open University**, while continuously learning, experimenting, and building beyond the classroom.",
+  ],
+  closing: "I don't just want to build technology. I want to build things that matter.",
+}
+
+export const skills = [
+  {
+    icon: 'ai',
+    title: 'AI & Machine Learning',
+    description: 'Exploring intelligent models, computer vision, and data-driven solutions.',
+    tools: ['Python', 'Machine Learning', 'OpenCV', 'YOLO', 'NLP'],
+  },
+  {
+    icon: 'software',
+    title: 'Software Development',
+    description: 'Building reliable applications, APIs, and modern software systems.',
+    tools: ['React', 'Next.js', 'Node.js', 'FastAPI', 'REST APIs'],
+  },
+  {
+    icon: 'data',
+    title: 'Data & Infrastructure',
+    description: 'Working with databases, deployment tools, and development infrastructure.',
+    tools: ['PostgreSQL', 'SQL', 'Docker', 'Git / GitHub', 'Cloud Deployment'],
+  },
+  {
+    icon: 'automation',
+    title: 'AI Systems & Automation',
+    description: 'Connecting AI, APIs, and automated workflows into practical systems.',
+    tools: ['AI Integration', 'Python Automation', 'n8n', 'API Integration', 'Intelligent Workflows'],
+  },
+]
+
+export const experience = {
+  groups: [
+    {
+      title: 'Engineering Experience',
+      entries: [
+        {
+          number: '01',
+          role: 'Machine Learning Engineer Intern',
+          organization: 'FortyGuard',
+          period: 'Expected start: January 2027',
+          badge: 'Upcoming',
+          status: 'Accepted — Upcoming Internship',
+          description: 'Selected for a Machine Learning Engineering internship at FortyGuard, following a product evaluation process involving temperature intelligence tools, APIs, and data-driven applications.',
+        },
+        {
+          number: '02',
+          role: 'Founder & Developer',
+          organization: 'Mwasalaty Express',
+          period: '2025 — Present',
+          description: 'Founded and developed an AI-powered smart transportation platform focused on improving mobility in Egypt through intelligent route planning and connected digital services.',
+          context: ['3rd Place — TechFront Hackathon 2025–2026', 'Intellectual property protection pursued', 'Prototype under active development'],
+        },
+      ],
+    },
+    {
+      title: 'Education & Technical Development',
+      entries: [
+        {
+          role: 'BSc in Artificial Intelligence',
+          organization: 'Arab Open University — Egypt',
+          status: 'Currently studying',
+          description: 'Focus areas include artificial intelligence, machine learning, software engineering, and intelligent systems.',
+        },
+        {
+          role: 'Introduction to Artificial Intelligence with Python',
+          organization: 'The American University in Cairo (AUC)',
+          status: 'Completed',
+          description: 'Practical foundations in artificial intelligence and Python.',
+        },
+      ],
+    },
+    {
+      title: 'Growth Experience',
+      entries: [
+        {
+          number: '03',
+          role: 'Digital Marketing & Growth Specialist',
+          organization: 'Freelance',
+          period: '2022 — Present',
+          description: 'Over three years of experience helping brands, creators, and businesses strengthen their digital presence through growth strategy, content systems, performance marketing, and analytics.',
+        },
+      ],
+    },
+  ],
+  milestones: [
+    { title: 'TechFront Hackathon', details: ['3rd Place — Team RouteX'] },
+    {
+      title: 'Huawei ICT Competition — Innovation',
+      details: ['Team Leader — RouteX', 'Project: Mwasalaty Express', 'Status: Competition entry / prototype'],
+    },
+    {
+      title: 'Intellectual Property',
+      details: ['Mwasalaty Express — intellectual property protection documentation/application.'],
+    },
   ],
 }
-
-export const skills = {
-  tech: {
-    title: 'AI & Tech',
-    code: 'builder.exe',
-    intro: 'The engineering side — building things that work.',
-    items: [
-      { name: 'Python', level: 'Core' },
-      { name: 'Machine Learning', level: 'Applied' },
-      { name: 'Computer Vision — OpenCV · YOLO', level: 'Hands-on' },
-      { name: 'Prompt Engineering', level: 'Certified' },
-      { name: 'Web Development', level: 'Core' },
-      { name: 'C++', level: 'Learning' },
-      { name: 'GitHub / Version Control', level: 'Daily' },
-      { name: 'Google Cloud Deployment', level: 'Working' },
-    ],
-  },
-  growth: {
-    title: 'Marketing & Growth',
-    code: 'growth.exe',
-    intro: 'The growth side — making things reach people.',
-    items: [
-      { name: 'Social Media Strategy', level: '3+ yrs' },
-      { name: 'Meta Ads', level: 'Paid' },
-      { name: 'TikTok Ads', level: 'Paid' },
-      { name: 'SEO — On & Off Page', level: 'Proven' },
-      { name: 'Content Strategy', level: 'Core' },
-      { name: 'Campaign Analytics', level: 'Data-driven' },
-    ],
-  },
-  finance: {
-    title: 'Banking & Markets',
-    code: 'finance.exe',
-    intro: 'The finance side — markets, banking and confident presenting.',
-    items: [
-      { name: 'Stock Exchange Basics — EGX', level: 'Simulated' },
-      { name: 'Financial Inclusion', level: 'Trained' },
-      { name: 'Banking Products', level: 'Trained' },
-      { name: 'Public Speaking', level: 'Best Presenter' },
-    ],
-  },
-}
-
-// Journey milestones — horizontal strip above the experience log.
-export const journey = [
-  { year: '2022', label: 'Started freelance marketing' },
-  { year: '2023', label: 'Began BSc in AI — AOU' },
-  { year: '2024', label: 'Self-taught Python & ML' },
-  { year: '2025', label: 'Built Mwasalaty — 3rd @ TechFront' },
-  { year: '2026', label: 'Patent filed · open to internships' },
-]
-
-export const experience = [
-  {
-    period: '2025 — Present',
-    role: 'Founder & Sole Developer — Mwasalaty',
-    org: 'AI-Powered Smart Transportation Platform',
-    current: true,
-    points: [
-      'Designed, developed and presented an AI platform that makes public transport in Egypt easier and smarter — built completely solo.',
-      'Won 3rd place at the TechFront Hackathon 2025–2026 (Arab Open University), competing against full teams.',
-      'Filed a patent application — “Mwasalaty Express” — with the Academy of Scientific Research and Technology.',
-      'Now developing it into a market-ready product with real-world impact.',
-    ],
-  },
-  {
-    period: '2022 — Present',
-    role: 'Social Media & Digital Marketing Specialist',
-    org: 'Freelance — Egypt',
-    current: true,
-    points: [
-      'Managed and grew social accounts for celebrities, influencers and brands — strategy, content and community.',
-      'Ran paid campaigns on Meta and TikTok, optimized by real performance data.',
-      'Improved visibility with SEO and built websites that support clients’ marketing goals.',
-    ],
-  },
-  {
-    period: '→ 2026',
-    role: 'AI & Machine Learning Student',
-    org: 'Arab Open University',
-    current: true,
-    points: [
-      'BSc in Artificial Intelligence — expected 2026.',
-      'Completed “Introduction to AI with Python” at The American University in Cairo (AUC).',
-      'Code Camp graduate — Ministry of Youth & Sports × Misr El Kheir: Python, GitHub, AI prompting and Google Cloud deployment.',
-      'Built a real-time object detection system with Python, OpenCV and YOLO.',
-    ],
-  },
-]
-
-// Awards & recognition — rendered as trophy cards above certifications.
-// `image` (optional) opens the certificate in a lightbox on click.
-export const awards = [
-  {
-    title: '3rd Place — TechFront Hackathon',
-    org: 'Arab Open University · 2025–2026',
-    note: 'Won with Mwasalaty at the student competition.',
-    image: './projects/mwasalaty.jpg',
-  },
-  {
-    title: 'Best Presenter Award',
-    org: 'Banker’s Lounge Academy',
-    note: 'For clear, confident public speaking.',
-    image: './certificates/best-presenter.jpg',
-  },
-  {
-    title: 'Excellence in Programming & AI',
-    org: 'Ministry of Youth & Sports × Misr El Kheir',
-    note: 'National recognition for tech skills.',
-    image: './certificates/code-camp.jpg',
-  },
-]
 
 // Event / behind-the-scenes photos ("Moments" strip).
 // Files that don't exist yet are hidden automatically.
@@ -242,16 +221,51 @@ export const moments = [
 
 export const press = [
   {
-    outlet: 'Al Hadath Al Youm',
-    type: 'TV Channel',
-    detail: 'Featured guest — speaking on digital marketing and personal branding.',
-    date: '2022',
+    outlet: 'Sahby El AI (صاحبي الـ AI)',
+    channel: 'Sada El Balad (صدى البلد)',
+    type: 'Television Appearance',
+    detail: 'Featured in a television conversation exploring artificial intelligence, emerging technologies, and their real-world impact.',
+    featured: true,
+  },
+  {
+    outlet: 'Inside the World of AI & Software Engineering',
+    channel: 'Al Hadath Al Youm',
+    mediaId: '1Yc6THV4Aqk',
+    type: 'TV Show',
+    detail: 'Ma’a El Nas with Nihal Allam — a conversation on AI and software engineering.',
+    date: 'March 19, 2026',
   },
   {
     outlet: 'Online with Radwa Muneer',
+    channel: 'Al Hadath Al Youm',
+    mediaId: 'JQOJAurVD-g',
     type: 'TV Show',
     detail: 'Guest appearance — digital marketing and building an online presence.',
-    date: 'Oct 12, 2022',
+    date: 'October 12, 2022',
+  },
+]
+
+export const pressArticles = [
+  {
+    publication: "اليوم السابع نيوز",
+    title: "من هو المهندس ناصر جمال",
+    date: "2026-08-25",
+    url: "https://youm7news.net/article/من-هو-المهندس-ناصر-جمال-853",
+    summary: "A profile covering Nasser’s AI studies, smart mobility work, and computer vision projects.",
+  },
+  {
+    publication: "مصر نيوز",
+    title: "المهندس ناصر جمال.. طالب ذكاء اصطناعي يحول أفكاره التقنية إلى مشروعات واقعية",
+    date: "2026-08-25",
+    url: "https://masrnews.net/152426/",
+    summary: "A look at how Nasser connects his AI studies with independent projects in transportation and real-time object detection.",
+  },
+  {
+    publication: "لحظة تريند",
+    title: "المهندس ناصر جمال.. اسم مصري صاعد في عالم الذكاء الاصطناعي والتكنولوجيا",
+    date: "2026-08-25",
+    url: "https://lahdatrend.com/المهندس-ناصر-جمال-اسم-مصري-صاعد-في-عال/",
+    summary: "Coverage of Nasser’s technical development, competition experience, and applied AI work.",
   },
 ]
 
@@ -259,192 +273,50 @@ export const press = [
 export const pressPhoto = {
   src: './nasser-speaking.jpg',
   alt: 'Nasser Gamal speaking on stage at a conference, in front of TV channel microphones',
-  caption: 'Speaking on stage — national TV mics on the podium',
+  caption: 'On Stage. Sharing Ideas. Creating Impact.',
 }
-
-// `image` (optional) = scanned certificate; shows in the wall + opens a lightbox.
-// Missing image files are hidden automatically until you add them.
-export const certifications = [
-  {
-    title: 'Introduction to AI with Python',
-    org: 'The American University in Cairo (AUC)',
-    year: '2026',
-    tag: 'AI',
-    featured: true,
-    note: '100 contact hours — School of Continuing Education',
-    image: './certificates/auc-ai-python.jpg',
-  },
-  {
-    title: 'AI & Machine Learning Diploma',
-    org: 'Route IT Training Center',
-    year: '2025',
-    tag: 'AI',
-    image: './certificates/route-it-aiml.jpg',
-  },
-  {
-    title: 'Big Data Analysis — Summer Training',
-    org: 'ITIDA × National Telecommunication Institute',
-    year: '2024',
-    tag: 'AI',
-    note: '120 hours — incl. freelancing & personal branding',
-    image: './certificates/itida-big-data.jpg',
-  },
-  {
-    title: 'One Million Prompters — Prompt Engineering',
-    org: 'Dubai Centre for Artificial Intelligence',
-    year: '2026',
-    tag: 'AI',
-    image: './certificates/one-million-prompters.jpg',
-  },
-  {
-    title: 'Code Camp Training Program',
-    org: 'Ministry of Youth & Sports × Misr El Kheir',
-    year: '2026',
-    tag: 'Dev',
-    featured: true,
-    note: 'Python · GitHub · AI prompting · Google Cloud',
-    image: './certificates/code-camp.jpg',
-  },
-  {
-    title: 'Summer Training Program',
-    org: 'Banker’s Lounge Academy',
-    year: '2026',
-    tag: 'Business',
-    image: './certificates/bankers-summer.jpg',
-  },
-  {
-    title: 'EGX Simulation Day',
-    org: 'Egyptian Stock Exchange (EGX)',
-    year: '2026',
-    tag: 'Business',
-    image: './certificates/egx-simulation.jpg',
-  },
-  {
-    title: 'Financial Inclusion & Banking Products',
-    org: 'NilePreneurs × Agricultural Bank of Egypt',
-    year: '2026',
-    tag: 'Business',
-    image: './certificates/nilepreneurs.jpg',
-  },
-  {
-    title: 'Pledge & Commitment National Initiative',
-    org: 'Certificate of Appreciation',
-    year: '—',
-    tag: 'Business',
-    image: './certificates/pledge-commitment.jpg',
-  },
-  {
-    title: 'Certificate of Appreciation',
-    org: 'Egypt Post Museum × Banker’s Lounge',
-    year: '2026',
-    tag: 'Business',
-    image: './certificates/egypt-post.jpg',
-  },
-  {
-    title: 'Social Media Certification',
-    org: 'HubSpot Academy',
-    year: '2022',
-    tag: 'Marketing',
-  },
-  {
-    title: 'Paid Digital Campaigns',
-    org: 'Edraak',
-    year: '2022',
-    tag: 'Marketing',
-  },
-  {
-    title: 'Digital Marketing',
-    org: 'For9a Platform',
-    year: '2022',
-    tag: 'Marketing',
-  },
-  {
-    title: 'Full-Stack Web Development',
-    org: 'Fellstak',
-    year: 'Ongoing',
-    tag: 'Dev',
-    ongoing: true,
-  },
-  {
-    title: 'C++ Programming',
-    org: 'Online Course',
-    year: 'Ongoing',
-    tag: 'Dev',
-    ongoing: true,
-  },
-  {
-    title: 'AI, Data Science & ML',
-    org: 'Multiple Online Platforms',
-    year: 'Ongoing',
-    tag: 'AI',
-    ongoing: true,
-  },
-]
 
 // ---------------------------------------------------------------
 //  PROJECTS
 //  flagship  → big hero case-study card (Mwasalaty).
 //  showcase  → cards WITH real screenshots (add `image`).
-//  index     → compact rows, no image needed.
-//  To promote an index item to showcase later: move it up and
-//  add an `image` path pointing to /public/projects/.
 // ---------------------------------------------------------------
 export const flagship = {
   image: './projects/mwasalaty.jpg',
   alt: 'TechFront Hackathon award ceremony — Mwasalaty taking 3rd place',
   label: 'Flagship — AI Product',
-  title: 'Mwasalaty Express (مواصلاتي)',
-  desc: 'AI-powered smart transportation platform that makes public transport in Egypt easier and smarter. Designed, built and presented completely solo — then taken from hackathon demo to a formal research initiative and a filed patent.',
+  title: 'Mwasalaty Express',
+  desc: 'An AI-powered mobility prototype designed to help people plan and compare public transport journeys in Egypt. The project earned third place with Team RouteX at the TechFront Hackathon.',
   highlights: [
     '3rd place — TechFront Hackathon 2025–26',
-    'Patent filed — “Mwasalaty Express”',
-    'Solo design & build',
+    'Copyright deposit documented by EGIPA',
+    'Founded and developed by Nasser Gamal',
   ],
   features: [
-    'AI route recommendation',
-    'Real-time tracking',
-    'AI prediction models',
-    'Smart maps & notifications',
-    'Payment system',
-    'Admin dashboard',
+    'AI route optimization',
+    'Real-time movement insights',
+    'Prediction-driven matching',
+    'Smart notifications',
+    'User experience design',
+    'Product prototype workflow',
   ],
-  tags: ['Python', 'Flask', 'PostgreSQL', 'React', 'Leaflet', 'Socket.IO'],
+  tags: ['Python', 'Flask', 'PostgreSQL', 'React', 'Leaflet', 'AI UX'],
 }
 
 export const showcase = [
   {
-    image: './projects/aqargo.jpg',
+    image: '/projects/aqargo.jpg',
+    workArtwork: {
+      src: '/projects/aqargo-work.webp',
+      alt: 'Aqar-Go real estate platform — homepage with smart search and property listings',
+      width: 1672,
+      height: 941,
+    },
     alt: 'Aqar-Go real estate platform — homepage with smart search and property listings',
     title: 'Aqar-Go — Real Estate Platform',
-    desc: 'AI-powered real estate platform — smart search, bank financing tools and AI virtual tours.',
-    result: 'Full product build',
+    desc: 'A concept-driven product exploring smarter property discovery with AI-assisted search, financing guidance, and a stronger digital user journey.',
+    result: 'Product concept + UX flow',
     kind: 'dev',
   },
 ]
 
-export const workIndex = [
-  {
-    title: 'Real-Time Object Detection',
-    desc: 'Live video detection & tracking — Python, OpenCV, YOLO.',
-    result: 'Computer vision',
-    kind: 'dev',
-  },
-  {
-    title: 'Influencer Growth Campaigns',
-    desc: 'Full-funnel content and ads strategy for public figures.',
-    result: '+40% engagement',
-    kind: 'growth',
-  },
-  {
-    title: 'Meta & TikTok Ads Sprints',
-    desc: 'Paid acquisition with weekly data-driven optimization.',
-    result: 'Lower CPA',
-    kind: 'growth',
-  },
-  {
-    title: 'SEO Visibility Pushes',
-    desc: 'On-page SEO and content plans for client brands.',
-    result: 'Ranking gains',
-    kind: 'growth',
-  },
-]

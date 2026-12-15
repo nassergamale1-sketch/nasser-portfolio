@@ -34,6 +34,110 @@ html {
   --color-acid-deep: #3f6212;
 }
 
+.hero-headline {
+  color: #bef264;
+  --headline-highlight: #f4ffd9;
+  -webkit-text-fill-color: currentColor;
+}
+
+.light .hero-headline {
+  color: var(--color-acid-deep);
+  --headline-highlight: #597c16;
+}
+
+.site-nav {
+  background: color-mix(in srgb, var(--color-base) 90%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 30px -20px rgb(0 0 0 / 45%);
+}
+
+.site-nav-link:hover {
+  background: var(--color-panel2);
+}
+
+.site-nav-link[aria-current] {
+  background: color-mix(in srgb, var(--color-acid) 12%, var(--color-panel));
+  color: var(--color-acid);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-acid) 28%, transparent);
+}
+
+.nav-control {
+  color: var(--color-ink);
+  background: linear-gradient(145deg, var(--color-panel2), var(--color-panel));
+}
+
+.nav-control:hover {
+  color: var(--color-acid);
+  border-color: color-mix(in srgb, var(--color-acid) 55%, var(--color-line));
+}
+
+.nav-hire {
+  background: var(--color-acid);
+  color: var(--color-base);
+}
+
+.nav-hire:hover {
+  background: color-mix(in srgb, var(--color-acid) 85%, var(--color-ink));
+}
+
+.nav-control:focus-visible,
+.nav-hire:focus-visible {
+  outline: 2px solid var(--color-acid);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-control,
+  .nav-hire { transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, translate 220ms ease; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nav-control:hover,
+  .nav-hire:hover { translate: 0 -2px; }
+}
+
+@media (min-width: 48rem) {
+  .hero-portrait-frame {
+    /* Scale the full image proportionally to leave room for the terminal and strip. */
+    width: min(100%, clamp(9rem, calc((100svh - 21rem) * 0.667), 17.5rem));
+  }
+}
+
+@media (min-width: 48rem) and (max-height: 48rem) {
+  .hero-section {
+    padding-top: 5.5rem;
+  }
+
+  .hero-name > span:not(.sr-only) {
+    font-size: clamp(2.75rem, min(6vw, 10svh), 4.75rem);
+  }
+
+  .hero-skills-strip {
+    margin-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .hero-headline-text {
+      background-image: linear-gradient(105deg, currentColor 38%, var(--headline-highlight) 50%, currentColor 62%);
+      background-size: 260% 100%;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: hero-headline-sweep 3.8s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes hero-headline-sweep {
+  0%, 18% {
+    background-position: 100% 50%;
+  }
+  74%, 100% {
+    background-position: 0% 50%;
+  }
+}
+
 html,
 body {
   transition: background-color 0.35s ease, color 0.35s ease;
@@ -45,6 +149,24 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+:lang(ar) {
+  --font-display: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Sans Arabic", Tahoma, monospace;
+}
+
+:where([lang="ar"]:not(html)) {
+  font-family: var(--font-sans);
+}
+
+:lang(ar)[class*="tracking-"] {
+  letter-spacing: normal;
+}
+
+:lang(ar).font-display:is(h1, h2) {
+  line-height: 1.2;
 }
 
 ::selection {
@@ -116,6 +238,7 @@ body {
 /* ---- marquee ---- */
 .marquee-track {
   display: flex;
+  flex-direction: row;
   width: max-content;
   animation: marquee 26s linear infinite;
 }
@@ -128,7 +251,23 @@ body {
 .marquee-track:hover {
   animation-play-state: paused;
 }
+[dir="rtl"] .marquee-track {
+  animation-name: marquee-rtl;
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
 @keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
   to {
     transform: translateX(-50%);
   }
@@ -160,9 +299,37 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track,
+  /* the skills strip is a slow, linear ticker: keep it moving, just gentler */
+  .marquee-track {
+    animation-duration: 70s;
+  }
+  .marquee-slow {
+    animation-duration: 110s;
+  }
   .caret::after,
   .pulse-dot {
     animation: none;
   }
+}
+
+/* ---- shared micro-interactions (same feel everywhere) ---- */
+@keyframes float-glow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  50% { transform: translate3d(0, -14px, 0) scale(1.07); opacity: 0.75; }
+}
+.float-glow {
+  animation: float-glow 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button):active:not(:disabled) {
+    scale: 0.97;
+  }
+  :where(a[class*="rounded-full"], button[class*="rounded-full"]) {
+    transition: scale 120ms ease, background-color 220ms ease, color 220ms ease, border-color 220ms ease, translate 220ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-glow { animation-duration: 14s; }
 }

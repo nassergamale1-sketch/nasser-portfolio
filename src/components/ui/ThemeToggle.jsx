@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { useLanguage } from '../../i18n/LanguageContext'
 
 // Dark / light switch — choice saved in localStorage, applied before paint
 // (see the inline script in index.html that prevents a flash).
-export default function ThemeToggle() {
+export default function ThemeToggle({ className = '' }) {
+  const { t } = useLanguage()
   const [light, setLight] = useState(() =>
     typeof document !== 'undefined' ? document.documentElement.classList.contains('light') : false
   )
@@ -20,8 +22,8 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={() => setLight(!light)}
-      aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}
-      className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line text-mute transition-colors hover:border-acid hover:text-acid"
+      aria-label={t(light ? 'Switch to dark mode' : 'Switch to light mode')}
+      className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line text-mute transition-colors hover:border-acid hover:text-acid ${className}`}
     >
       {light ? (
         // moon

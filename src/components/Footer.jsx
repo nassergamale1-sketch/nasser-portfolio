@@ -1,45 +1,47 @@
 import { site } from '../data/content'
+import { useLanguage } from '../i18n/LanguageContext'
 
-// Editorial footer — giant CTA line, contact links, then legal strip.
 export default function Footer() {
+  const { t } = useLanguage()
   return (
-    <footer className="relative overflow-hidden border-t border-line">
-      <div className="mx-auto max-w-7xl px-5 pb-8 pt-16 md:px-10 md:pt-24">
-        {/* big CTA line */}
-        <a href={`mailto:${site.email}`} className="group block">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-acid">
-            Got a project in mind?
+    <footer className="border-t border-line bg-panel/40">
+      <div className="mx-auto max-w-7xl px-5 pb-7 pt-9 sm:px-8 lg:px-10 lg:pt-12">
+        <a href={`mailto:${site.email}`} className="group inline-block max-w-full rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acid">
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-acid">
+            {t('Got a project in mind?')}
           </p>
-          <p className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl md:text-7xl">
-            Let’s make it{' '}
-            <span className="text-stroke-acid transition-colors group-hover:text-acid group-hover:[-webkit-text-stroke:0px]">
-              grow
-            </span>
-            <span className="ml-3 inline-block transition-transform duration-300 group-hover:translate-x-3 group-hover:-translate-y-1">
-              ↗
+          <p className="mt-3 font-display text-[clamp(1.25rem,3.2vw,2.5rem)] font-extrabold uppercase leading-[1.12] tracking-tight">
+            {t('Let’s get')}{' '}
+            <span className="inline-block">
+              <span className="text-stroke-acid transition-colors group-hover:text-acid group-hover:[-webkit-text-stroke:0px]">
+                {t('in touch.')}
+              </span>
+              <span aria-hidden="true" className="ms-2 inline-block text-[0.65em] text-acid motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5">
+                ↗
+              </span>
             </span>
           </p>
         </a>
 
         {/* link columns */}
-        <div className="mt-14 grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
+        <div className="mt-7 grid gap-5 border-t border-line pt-5 sm:grid-cols-3 lg:gap-8">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-mute">Contact</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-mute">{t('Contact')}</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <a href={`mailto:${site.email}`} className="text-ink transition-colors hover:text-acid">
-                  {site.email}
+                  <bdi dir="ltr" className="break-words">{site.email}</bdi>
                 </a>
               </li>
               <li>
                 <a href={`tel:${site.phoneHref}`} className="text-ink transition-colors hover:text-acid">
-                  {site.phone}
+                  <bdi dir="ltr">{site.phone}</bdi>
                 </a>
               </li>
             </ul>
           </div>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-mute">Social</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-mute">{t('Social')}</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <a
@@ -68,38 +70,31 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="text-ink transition-colors hover:text-acid"
                 >
-                  Instagram ↗
+                  {t('Instagram')} ↗
                 </a>
               </li>
             </ul>
           </div>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-mute">Status</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-mute">{t('Status')}</p>
             <p className="mt-3 flex items-center gap-2 text-sm text-ink">
-              <span className="pulse-dot h-2 w-2 rounded-full bg-acid" />
-              Open to work &amp; freelance
+              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-acid" />
+              {t('Open to work & freelance')}
             </p>
-            <p className="mt-1.5 font-mono text-xs text-mute">{site.location}</p>
+            <p className="mt-1.5 font-mono text-xs text-mute">{t(site.location)}</p>
           </div>
         </div>
 
         {/* legal strip */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] text-mute md:flex-row">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-line pt-4 font-mono text-[11px] text-mute">
           <p>© {new Date().getFullYear()} {site.fullName}</p>
-          <p>designed &amp; built with code — no template</p>
+          <p>{t('designed & built with code — no template')}</p>
           <a href="#top" className="transition-colors hover:text-acid">
-            back to top ↑
+            {t('back to top ↑')}
           </a>
         </div>
       </div>
 
-      {/* ghost word behind */}
-      <div
-        aria-hidden="true"
-        className="text-stroke-faint pointer-events-none absolute -bottom-10 right-0 select-none font-display text-[20vw] font-extrabold leading-none opacity-60"
-      >
-        NG
-      </div>
     </footer>
   )
 }

@@ -1,250 +1,80 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import ScrambleText from './ui/ScrambleText'
+import { projects } from '../data/projects'
+import { useLanguage } from '../i18n/LanguageContext'
 import Reveal from './ui/Reveal'
+import Tilt from './ui/Tilt'
 import SectionHeader from './ui/SectionHeader'
-import SpotlightCard from './ui/SpotlightCard'
-import { flagship, showcase, workIndex } from '../data/content'
 
-const kindLabel = {
-  dev: { text: 'Dev', cls: 'border-acid/40 bg-acid/10 text-acid' },
-  growth: { text: 'Growth', cls: 'border-[#fbbf24]/40 bg-[#fbbf24]/10 text-[#fbbf24]' },
-}
+const workPath = '/projects/mwasalaty-express'
+const featuredProjects = projects.slice(0, 2)
+const galleryPreview = projects[featuredProjects.length]?.workArtwork ?? featuredProjects[1].workArtwork
 
-function CheckIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  )
-}
+export default function Projects({ onNavigate }) {
+  const { t } = useLanguage()
 
-// Flagship — image parallaxes as you scroll; highlights cascade in.
-function Flagship() {
-  const ref = useRef(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const imgY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-8%', '8%'])
+  const followLink = (event, path) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    onNavigate(path)
+  }
 
   return (
-    <Reveal>
-      <SpotlightCard className="rounded-2xl border border-acid/40 bg-panel">
-        <article ref={ref} className="grid overflow-hidden rounded-2xl lg:grid-cols-2">
-          <div className="group relative min-h-64 overflow-hidden lg:min-h-[420px]">
-            <motion.img
-              src={flagship.image}
-              alt={flagship.alt}
-              loading="lazy"
-              style={{ y: imgY, scale: 1.18 }}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-base/70 via-transparent to-transparent" />
-            <motion.span
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3, duration: 0.5 }}
-              className="absolute left-4 top-4 rounded-full bg-acid px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-base"
-            >
-              {flagship.label}
-            </motion.span>
-          </div>
+    <section id="work" className="mx-auto max-w-[100rem] px-5 py-24 md:px-10 md:py-36">
+      <SectionHeader num="07" kicker="Shipped & grown" title="Selected" accent="work" />
 
-          <div className="flex flex-col p-7 md:p-10">
-            <h3 className="font-display text-2xl font-bold leading-tight md:text-4xl">
-              {flagship.title}
-            </h3>
-            <p className="mt-4 leading-relaxed text-mute">{flagship.desc}</p>
-
-            <ul className="mt-6 space-y-2.5">
-              {flagship.highlights.map((h, i) => (
-                <motion.li
-                  key={h}
-                  initial={{ opacity: 0, x: -24 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ delay: 0.25 + i * 0.12, duration: 0.5, ease: [0.21, 0.65, 0.36, 1] }}
-                  className="flex items-center gap-3 text-sm text-ink"
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-acid/15 text-acid">
-                    <CheckIcon />
+      <div className="grid items-start gap-5 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.53fr)] xl:gap-7">
+        {featuredProjects.map((project, index) => {
+          const artwork = project.workArtwork
+          return (
+            <Reveal key={project.slug} delay={index * 0.12} className="min-w-0">
+              <Tilt max={3}><a
+                href={project.path}
+                onClick={(event) => followLink(event, project.path)}
+                className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acid"
+              >
+                <div className="overflow-hidden rounded-xl border border-line bg-panel transition-colors group-hover:border-acid/60">
+                  <img
+                    src={artwork?.src ?? project.image}
+                    alt={t(artwork?.alt ?? project.alt)}
+                    width={artwork?.width}
+                    height={artwork?.height}
+                    loading="lazy"
+                    className="block aspect-video w-full object-contain"
+                  />
+                </div>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg px-2 py-2.5 transition-colors group-hover:bg-acid/10 group-focus-visible:bg-acid/10">
+                  <h3 className="font-display text-lg font-bold leading-tight sm:text-xl">{t(project.title)}</h3>
+                  <span className="inline-flex items-center gap-2 text-sm text-mute">
+                    {t(project.type)}
+                    <span aria-hidden="true" className="text-acid">↗</span>
                   </span>
-                  {h}
-                </motion.li>
-              ))}
-            </ul>
-
-            {/* feature matrix */}
-            <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line pt-5">
-              {flagship.features.map((f, i) => (
-                <motion.p
-                  key={f}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ delay: 0.4 + i * 0.06, duration: 0.4 }}
-                  className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-mute"
-                >
-                  <span className="h-1 w-1 shrink-0 rounded-full bg-acid" aria-hidden="true" />
-                  {f}
-                </motion.p>
-              ))}
-            </div>
-
-            <div className="mt-auto flex flex-wrap gap-2 pt-7">
-              {flagship.tags.map((t) => (
-                <span key={t} className="rounded-full border border-line bg-base px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-mute">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        </article>
-      </SpotlightCard>
-    </Reveal>
-  )
-}
-
-// Showcase card — subtle 3D tilt toward the cursor.
-function TiltCard({ children }) {
-  const ref = useRef(null)
-  const reduce = useReducedMotion()
-
-  const onMove = (e) => {
-    if (reduce || !ref.current) return
-    const r = ref.current.getBoundingClientRect()
-    const rx = -((e.clientY - r.top) / r.height - 0.5) * 6
-    const ry = ((e.clientX - r.left) / r.width - 0.5) * 8
-    ref.current.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`
-  }
-  const onLeave = () => {
-    if (ref.current) ref.current.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)'
-  }
-
-  return (
-    <div
-      ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      className="h-full transition-transform duration-300 ease-out will-change-transform"
-    >
-      {children}
-    </div>
-  )
-}
-
-export default function Projects() {
-  return (
-    <section id="work" className="overflow-hidden border-y border-line bg-panel/40 py-24 md:py-36">
-      <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <SectionHeader num="07" kicker="Shipped & grown" title="Selected" accent="work" />
-
-        <Flagship />
-
-        {/* ── showcase + CTA — tilt cards ─────────────────────────── */}
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {showcase.map((project, i) => (
-            <Reveal key={project.title} delay={i * 0.1} className="h-full">
-              <TiltCard>
-                <SpotlightCard className="h-full rounded-2xl border border-line bg-panel transition-colors hover:border-acid/60">
-                  <article className="flex h-full flex-col overflow-hidden rounded-2xl">
-                    <div className="group relative overflow-hidden">
-                      <img
-                        src={project.image}
-                        alt={project.alt}
-                        loading="lazy"
-                        className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-base/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                      />
-                      <span className={`absolute left-4 top-4 rounded-full border px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm ${kindLabel[project.kind].cls}`}>
-                        {kindLabel[project.kind].text}
-                      </span>
-                    </div>
-                    <div className="flex flex-1 flex-col p-6">
-                      <h3 className="font-display text-xl font-bold">{project.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-mute">{project.desc}</p>
-                      <p className="mt-auto self-start pt-4">
-                        <span className="inline-flex items-center gap-2 rounded-lg border border-acid/30 bg-acid/[0.07] px-3 py-1.5 font-mono text-xs font-bold text-acid">
-                          ↗ {project.result}
-                        </span>
-                      </p>
-                    </div>
-                  </article>
-                </SpotlightCard>
-              </TiltCard>
+                </div>
+              </a></Tilt>
             </Reveal>
-          ))}
+          )
+        })}
 
-          {/* CTA card */}
-          <Reveal delay={0.15} className="h-full">
-            <TiltCard>
-              <a
-                href="#contact"
-                className="group flex h-full min-h-64 flex-col items-start justify-between rounded-2xl border border-dashed border-line bg-panel/50 p-7 transition-colors hover:border-acid/70 md:p-8"
-              >
-                <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-mute">
-                  <span className="pulse-dot h-2 w-2 rounded-full bg-acid" />
-                  Next slot open
-                </span>
-                <div>
-                  <p className="font-display text-2xl font-bold leading-snug md:text-3xl">
-                    Your project could be <span className="text-acid">the next case study</span>.
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-mute">
-                    Website, AI tool, or a growth push — let’s talk about it.
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-acid">
-                  Start a project
-                  <span className="transition-transform group-hover:translate-x-1.5">→</span>
-                </span>
-              </a>
-            </TiltCard>
-          </Reveal>
-        </div>
-
-        {/* ── work index — rows slide in one after another ────────── */}
-        <div className="mt-14">
-          <Reveal>
-            <p className="mb-5 font-mono text-xs uppercase tracking-[0.3em] text-mute">
-              <span className="text-acid">$</span> more work
-            </p>
-          </Reveal>
-          <ul className="divide-y divide-line border-y border-line">
-            {workIndex.map((item, i) => (
-              <motion.li
-                key={item.title}
-                initial={{ opacity: 0, x: -40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ delay: i * 0.1, duration: 0.55, ease: [0.21, 0.65, 0.36, 1] }}
-              >
-                <div className="group grid items-center gap-2 py-5 transition-all hover:bg-panel/60 sm:grid-cols-12 sm:gap-4 sm:px-4 sm:hover:px-6">
-                  <span className="font-mono text-xs text-mute transition-colors group-hover:text-acid sm:col-span-1">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="font-display text-lg font-bold transition-colors group-hover:text-acid sm:col-span-4">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-mute sm:col-span-4">{item.desc}</p>
-                  <div className="flex items-center gap-3 sm:col-span-3 sm:justify-end">
-                    <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${kindLabel[item.kind].cls}`}>
-                      {kindLabel[item.kind].text}
-                    </span>
-                    <span className="font-mono text-xs font-bold text-acid">↗ {item.result}</span>
-                  </div>
-                </div>
-              </motion.li>
-            ))}
-          </ul>
-        </div>
-
-        <Reveal delay={0.2}>
-          <p className="mt-12 text-center font-mono text-xs uppercase tracking-[0.25em] text-mute">
-            More case studies on request — full numbers shared privately
-          </p>
+        <Reveal delay={0.16} className="md:col-span-2 xl:col-span-1 xl:self-stretch">
+          <a
+            href={workPath}
+            onClick={(event) => followLink(event, workPath)}
+            className="group relative isolate grid h-full min-h-44 place-items-center overflow-hidden rounded-xl border border-line bg-panel px-4 py-8 transition-colors hover:border-acid/65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acid motion-reduce:transition-none"
+          >
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+              <img
+                src={galleryPreview.src}
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 h-full w-full scale-[1.32] object-cover blur-[24px] saturate-125 motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.42]"
+              />
+              <div className="absolute inset-0 bg-linear-to-br from-[#07121d]/45 via-[#0b1728]/40 to-[#080c13]/85" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,#a3e63524,transparent_66%)] opacity-50 motion-safe:transition-opacity motion-safe:duration-500 group-hover:opacity-100" />
+            </div>
+            <span className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-[#b4eb43] py-1.5 ps-4 pe-1.5 text-sm font-bold text-[#131905] shadow-[0_10px_28px_#0007] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1">
+              <ScrambleText>{t('More projects')}</ScrambleText>
+              <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-[#131905] text-[#b4eb43] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5">↗</span>
+            </span>
+          </a>
         </Reveal>
       </div>
     </section>

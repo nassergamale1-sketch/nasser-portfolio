@@ -1,0 +1,50 @@
+#experience {
+  --journey-accent: var(--color-acid);
+}
+
+.journey-education { --journey-accent: #7dd3fc; }
+.journey-milestones { --journey-accent: #fcd38a; }
+.journey-community { --journey-accent: #c4b5fd; }
+.light .journey-education { --journey-accent: #036887; }
+.light .journey-milestones { --journey-accent: #855114; }
+.light .journey-community { --journey-accent: #6945a5; }
+
+.journey-label { color: var(--journey-accent); }
+
+.journey-rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -17px;
+  width: 1px;
+  background: linear-gradient(var(--journey-accent), transparent);
+  transform-origin: top;
+  pointer-events: none;
+}
+
+.journey-node {
+  border-color: var(--journey-accent);
+  background: var(--color-panel);
+}
+
+.journey-card {
+  background: radial-gradient(ellipse at top, color-mix(in srgb, var(--journey-accent) 6%, transparent), transparent 72%), var(--color-panel);
+}
+
+@media (width >= 40rem) {
+  .journey-rail { inset-inline-start: -28px; }
+}
+
+@media (width >= 64rem) {
+  .journey-rail { inset-inline-start: -16px; }
+}
+
+@media (hover: hover) {
+  .journey-card:hover {
+    border-color: color-mix(in srgb, var(--journey-accent) 48%, var(--color-line));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .journey-card { transition: translate 260ms ease, border-color 260ms ease; }
+  .journey-card:hover { translate: 0 -3px; }
+}
