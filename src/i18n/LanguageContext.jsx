@@ -78,13 +78,10 @@ const translations = {
   '3rd': 'الثالث',
   'TechFront Hackathon': 'هاكاثون TechFront',
   '1': '1',
-  'Patent Application Filed': 'طلب براءة اختراع مقدّم',
   Recognized: 'تكريم',
   'On stage — certificate ceremony': 'على المنصة — حفل التكريم',
   "I'm an AI & Machine Learning student with a strong product mindset. I design, develop, and bring technology-driven solutions to life, combining engineering with strategic thinking.":
     'أنا طالب ذكاء اصطناعي وتعلّم آلي أمتلك عقلية تركز على المنتج. أصمم الحلول التقنية وأطوّرها وأحوّلها إلى واقع، جامعًا بين الهندسة والتفكير الاستراتيجي.',
-  'My flagship project, Mwasalaty Express, is an AI-powered smart transportation platform developed to solve real mobility challenges in Egypt. The project earned 3rd place at the TechFront Hackathon, with a patent application filed.':
-    'مشروعي الرئيسي مواصلاتي إكسبريس منصة نقل ذكية مدعومة بالذكاء الاصطناعي، طُوّرت لمعالجة تحديات التنقل الحقيقية في مصر. حقق المشروع المركز الثالث في هاكاثون TechFront، وتم تقديم طلب براءة اختراع له.',
   'Beyond technology, I bring over 3 years of experience in Growth Marketing, helping brands, influencers, and public figures strengthen their digital presence, build visibility, and achieve measurable growth.':
     'إلى جانب التقنية، أمتلك خبرة تزيد على 3 سنوات في تسويق النمو، أساعد خلالها العلامات التجارية والمؤثرين والشخصيات العامة على تعزيز حضورهم الرقمي وزيادة انتشارهم وتحقيق نمو قابل للقياس.',
   'My approach is simple: combine technology, creativity, and strategy to build things that matter.':
@@ -313,7 +310,6 @@ const translations = {
   'Began BSc in AI — AOU': 'بدأ دراسة بكالوريوس الذكاء الاصطناعي — الجامعة العربية المفتوحة',
   'Self-taught Python & ML': 'تعلّم Python وتعلّم الآلة ذاتيًا',
   'Built Mwasalaty — 3rd @ TechFront': 'طوّر مواصلاتي — المركز الثالث في TechFront',
-  'Patent filed · open to internships': 'تقديم طلب براءة اختراع · متاح للتدريب',
   'HEAD → now': 'الحالي ← الآن',
   'Founder & Sole Developer — Mwasalaty': 'المؤسس والمطور الوحيد — مواصلاتي',
   'AI-Powered Smart Transportation Platform': 'منصة نقل ذكية مدعومة بالذكاء الاصطناعي',
@@ -321,8 +317,6 @@ const translations = {
     'صممت وطورت وقدمت منصة ذكاء اصطناعي تجعل النقل العام في مصر أسهل وأكثر ذكاءً — أنجزتها بالكامل بمفردي.',
   'Won 3rd place at the TechFront Hackathon 2025–2026 (Arab Open University), competing against full teams.':
     'حققت المركز الثالث في هاكاثون TechFront لعام 2025–2026 في الجامعة العربية المفتوحة، منافسًا فرقًا متكاملة.',
-  'Filed a patent application — “Mwasalaty Express” — with the Academy of Scientific Research and Technology.':
-    'قدمت طلب براءة اختراع لمشروع «مواصلاتي إكسبريس» إلى أكاديمية البحث العلمي والتكنولوجيا.',
   'Now developing it into a market-ready product with real-world impact.': 'أعمل حاليًا على تطويره ليصبح منتجًا جاهزًا للسوق وذا أثر واقعي.',
   'Social Media & Digital Marketing Specialist': 'اختصاصي وسائل التواصل والتسويق الرقمي',
   'Freelance — Egypt': 'عمل حر — مصر',
@@ -400,6 +394,7 @@ const translations = {
   "Currently studying programming with C++.": "يدرس حاليًا البرمجة باستخدام C++.",
   "Ongoing online study in artificial intelligence, data science, and machine learning.": "دراسة مستمرة عبر الإنترنت في الذكاء الاصطناعي وعلم البيانات وتعلّم الآلة.",
   'An AI-powered mobility prototype designed to help people plan and compare public transport journeys in Egypt. The project earned third place with Team RouteX at the TechFront Hackathon.': 'نموذج أولي للتنقل مدعوم بالذكاء الاصطناعي لمساعدة الناس على تخطيط رحلات المواصلات العامة ومقارنتها في مصر. حقق المشروع المركز الثالث مع فريق RouteX في هاكاثون TechFront.',
+  'Copyright deposit (EGIPA)': 'إيداع مصنف حق مؤلف (EGIPA)',
   'Copyright deposit documented by EGIPA': 'إيداع مصنف حق مؤلف لدى الجهاز المصري للملكية الفكرية',
   'Founded and developed by Nasser Gamal': 'أسّسه وطوّره ناصر جمال',
   'Introduction to Programming': 'مقدمة في البرمجة',
@@ -420,13 +415,9 @@ const translations = {
   'Secured third place as a member of Team RouteX in the student competition.': 'حقق المركز الثالث ضمن فريق RouteX في المسابقة الطلابية.',
   '80 contact hours — School of Continuing Education': '80 ساعة تدريبية — كلية التعليم المستمر',
   'Flagship — AI Product': 'المشروع الرئيسي — منتج ذكاء اصطناعي',
-  'An AI-driven transportation platform designed to make public mobility in Egypt smarter, easier, and more connected. I built it from idea to concept validation, then pitched it to a competitive hackathon audience where it won 3rd place and led to a filed patent.':
-    'منصة نقل مدعومة بالذكاء الاصطناعي لجعل التنقل العام في مصر أكثر ذكاءً وسهولة وترابطًا. طورتها من الفكرة إلى التحقق من المفهوم، ثم عرضتها في هاكاثون تنافسي وفازت بالمركز الثالث وأفضت إلى تقديم طلب براءة اختراع.',
   '3rd place — TechFront Hackathon 2025–26': 'المركز الثالث — هاكاثون TechFront 2025–2026',
-  'Patent Pending': 'طلب براءة اختراع قيد الإجراء',
   'Featured project': 'مشروع مميز',
   'View case study': 'عرض دراسة الحالة',
-  'Patent details': 'تفاصيل براءة الاختراع',
   'Product concept': 'مفهوم منتج',
   'View mockup': 'عرض النموذج',
   'More work': 'المزيد من الأعمال',
@@ -465,8 +456,6 @@ const translations = {
     'يستكشف مشروع مواصلاتي إكسبريس منصة نقل مدعومة بالذكاء الاصطناعي ومصممة لتلبية احتياجات التنقل العملية، من تحسين المسارات إلى تحليل الحركة لحظيًا.',
   'The product concept brings together route optimization, prediction-driven matching, movement insights, and smart notifications. These are documented as proposed product capabilities, not a claim of a deployed production system.':
     'تجمع فكرة المنتج بين تحسين المسارات والمطابقة القائمة على التنبؤ وتحليلات الحركة والإشعارات الذكية. وهذه إمكانات مقترحة للمنتج وليست ادعاءً بوجود نظام إنتاج منشور.',
-  'Designed, developed, and presented independently, the project earned third place at the TechFront Hackathon. A patent application was filed for the product concept.':
-    'صُمم المشروع وطُور وقُدم بشكل مستقل، وحصل على المركز الثالث في هاكاثون TechFront. كما تم تقديم طلب براءة اختراع لفكرة المنتج.',
   'Property discovery can feel fragmented when search, financing guidance, and the next steps in a buyer journey are disconnected.':
     'قد يصبح البحث عن العقارات مشتتًا عندما تنفصل عملية البحث عن إرشادات التمويل والخطوات التالية للمشتري.',
   'Aqar-Go explores a clearer real-estate discovery experience with AI-assisted search, financing guidance, and a more coherent digital journey.':
@@ -506,7 +495,6 @@ const translations = {
   'View all work': 'عرض كل الأعمال',
   'Explore the full collection of AI, web, and growth projects.':
     'استكشف مجموعة مشاريع الذكاء الاصطناعي والويب والنمو كاملة.',
-  'Patent filed for the product concept': 'تقديم طلب براءة اختراع لمفهوم المنتج',
   'Designed, built, and presented solo': 'التصميم والتطوير والعرض بشكل فردي',
   'AI route optimization': 'تحسين مسارات الذكاء الاصطناعي',
   'Real-time movement insights': 'تحليلات الحركة لحظيًا',

@@ -1,7 +1,7 @@
 # Nasser Gamal — Portfolio
 
-Personal portfolio of **Nasser Gamal Mohamed Idris** — AI & Machine Learning student,
-founder of Mwasalaty (3rd place @ TechFront Hackathon, patent filed) and digital
+Personal portfolio of **Nasser Gamal Mohamed Edris** — AI & Machine Learning student,
+founder of Mwasalaty (3rd place @ TechFront Hackathon, copyright deposit with EGIPA) and digital
 marketing specialist.
 
 **Live:** https://nassergamal.com/

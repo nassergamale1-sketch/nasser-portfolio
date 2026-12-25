@@ -7,7 +7,7 @@
 
 export const site = {
   name: 'Nasser Gamal',
-  fullName: 'Nasser Gamal Mohamed Idris',
+  fullName: 'Nasser Gamal Mohamed Edris',
   role: 'AI Builder × Growth Marketer',
   tagline: 'I turn ideas into products, systems, and measurable growth.',
   email: 'nassergamal.e1@gmail.com',
@@ -37,7 +37,7 @@ export const nav = [
 // Animated stat counters — shown in a band under About.
 export const stats = [
   { value: 3, suffix: 'rd', label: 'TechFront Hackathon finalist' },
-  { value: 1, suffix: '', label: 'Patent application filed' },
+  { value: 1, suffix: '', label: 'Copyright deposit (EGIPA)' },
   { value: 16, suffix: '', label: 'Certifications & programs' },
   { value: 3, suffix: '+', label: 'Years of growth marketing' },
 ]
