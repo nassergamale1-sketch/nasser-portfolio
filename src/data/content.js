@@ -36,7 +36,7 @@ export const nav = [
 
 // Animated stat counters — shown in a band under About.
 export const stats = [
-  { value: 3, suffix: 'rd', label: 'TechFront Hackathon finalist' },
+  { value: 3, suffix: 'rd', label: 'Place at the TechFront Hackathon 2025–2026' },
   { value: 1, suffix: '', label: 'Copyright deposit (EGIPA)' },
   { value: 16, suffix: '', label: 'Certifications & programs' },
   { value: 3, suffix: '+', label: 'Years of growth marketing' },

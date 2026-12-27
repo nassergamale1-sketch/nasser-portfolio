@@ -2,7 +2,7 @@ Certificate scans. Already added:
 
   auc-ai-python.jpg      -> AUC - Intro to AI with Python
   code-camp.jpg          -> Code Camp (Ministry of Youth & Sports x Misr El Kheir)
-  best-presenter.jpg     -> Best Presenter Award (Banker's Lounge)
+  best-presenter.jpg     -> Best Presenter Award (Banker's Lounge). Not displayed since 2026-12-27: the certificate shows no recipient name.
   egypt-post.jpg         -> Egypt Post Museum appreciation
 
 Still missing - save them with these exact names and they appear automatically

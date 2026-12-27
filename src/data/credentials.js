@@ -14,26 +14,6 @@ export const awards = [
     description: 'Secured third place as a member of Team RouteX in the student competition.',
     image: '/certificates/techfront-hackathon.webp',
   },
-  {
-    id: 'award-best-presenter-award',
-    type: 'award',
-    category: 'Awards',
-    featured: true,
-    title: 'Best Presenter Award',
-    issuer: 'Banker’s Lounge Academy',
-    description: 'For clear, confident public speaking.',
-    image: '/certificates/best-presenter.jpg',
-  },
-  {
-    id: 'award-excellence-in-programming-ai',
-    type: 'award',
-    category: 'Awards',
-    featured: true,
-    title: 'Excellence in Programming & AI',
-    issuer: 'Ministry of Youth & Sports × Misr El Kheir',
-    description: 'National recognition for tech skills.',
-    image: '/certificates/code-camp.jpg',
-  },
 ]
 
 export const certifications = [
